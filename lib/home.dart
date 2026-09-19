@@ -1,0 +1,133 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'controllers/metro_controller.dart';
+import 'location.dart';
+import 'widgets/station_selector_card.dart';
+import 'widgets/route_timeline.dart';
+import 'widgets/metro_lines_sheet.dart';
+
+class Home extends StatelessWidget {
+  Home({super.key});
+
+  final MetroController controller = Get.put(MetroController());
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8F9FA),
+      appBar: AppBar(
+        toolbarHeight: 70,
+        backgroundColor: Colors.black,
+        elevation: 0,
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                const CircleAvatar(
+                  radius: 20,
+                  backgroundImage: AssetImage('images/logo_metro.png'),
+                ),
+                const SizedBox(width: 12),
+                RichText(
+                  text: const TextSpan(
+                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                    children: [
+                      TextSpan(text: 'Cairo ', style: TextStyle(color: Colors.white)),
+                      TextSpan(text: 'Metro', style: TextStyle(color: Color(0xFFE53935))),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            IconButton(
+              onPressed: () => showMetroLinesSheet(context, controller),
+              icon: const Icon(Icons.map_rounded, color: Colors.white),
+              tooltip: 'Explore Lines',
+            ),
+          ],
+        ),
+      ),
+      body: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        child: Column(
+          children: [
+            const SizedBox(height: 12),
+
+            // Station Selector Card
+            StationSelectorCard(controller: controller),
+
+            // Primary Find Route Button
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              child: SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.black,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    elevation: 3,
+                  ),
+                  onPressed: () => controller.calculateRoute(),
+                  icon: const Icon(Icons.directions_subway_rounded, color: Colors.white, size: 22),
+                  label: const Text(
+                    'Find Route & Fares',
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 0.5,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+
+            // Visual Step-by-Step Route Timeline
+            RouteTimelineWidget(controller: controller),
+
+            const SizedBox(height: 20),
+          ],
+        ),
+      ),
+      bottomNavigationBar: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.08),
+              blurRadius: 10,
+              offset: const Offset(0, -4),
+            ),
+          ],
+        ),
+        child: SafeArea(
+          child: ElevatedButton.icon(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFFE53935),
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+              elevation: 2,
+            ),
+            onPressed: () => findNearestStation(context, controller),
+            icon: const Icon(Icons.my_location_rounded, color: Colors.white, size: 22),
+            label: const Text(
+              'Find Nearest Metro Station 📍',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

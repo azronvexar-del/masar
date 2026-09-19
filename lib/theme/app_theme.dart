@@ -1,0 +1,59 @@
+import 'package:flutter/material.dart';
+
+class AppTheme {
+  // Brand Colors
+  static const Color primaryRed = Color(0xFFD32F2F);
+  static const Color line1Red = Color(0xFFE53935);
+  static const Color line2Orange = Color(0xFFFB8C00);
+  static const Color line3Green = Color(0xFF43A047);
+
+  static const Color darkBackground = Color(0xFF121212);
+  static const Color darkSurface = Color(0xFF1E1E1E);
+  static const Color lightBackground = Color(0xFFF8F9FA);
+  static const Color lightSurface = Colors.white;
+
+  static ThemeData get lightTheme {
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.light,
+      primaryColor: primaryRed,
+      scaffoldBackgroundColor: lightBackground,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: primaryRed,
+        primary: primaryRed,
+        surface: lightSurface,
+        brightness: Brightness.light,
+      ),
+      fontFamily: 'Roboto',
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Colors.black,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        centerTitle: false,
+      ),
+      cardTheme: CardThemeData(
+        color: lightSurface,
+        elevation: 2,
+        shadowColor: Colors.black.withValues(alpha: 0.05),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: primaryRed,
+          foregroundColor: Colors.white,
+          elevation: 2,
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          textStyle: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+    );
+  }
+}

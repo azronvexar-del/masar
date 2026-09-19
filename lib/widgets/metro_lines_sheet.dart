@@ -1,0 +1,134 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import '../merto/line.dart';
+import '../controllers/metro_controller.dart';
+
+void showMetroLinesSheet(BuildContext context, MetroController controller) {
+  Get.bottomSheet(
+    DefaultTabController(
+      length: 3,
+      child: Container(
+        height: MediaQuery.of(context).size.height * 0.75,
+        padding: const EdgeInsets.all(20),
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        ),
+        child: Column(
+          children: [
+            Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: Colors.grey.shade300,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'Cairo Metro Network Lines 🚇',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 14),
+            Container(
+              decoration: BoxDecoration(
+                color: Colors.grey.shade100,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: const TabBar(
+                indicatorSize: TabBarIndicatorSize.tab,
+                dividerColor: Colors.transparent,
+                indicator: BoxDecoration(
+                  color: Colors.black,
+                  borderRadius: BorderRadius.all(Radius.circular(12)),
+                ),
+                labelColor: Colors.white,
+                unselectedLabelColor: Colors.black87,
+                labelStyle: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                tabs: [
+                  Tab(text: 'Line 1 (Red)'),
+                  Tab(text: 'Line 2 (Orange)'),
+                  Tab(text: 'Line 3 (Green)'),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            Expanded(
+              child: TabBarView(
+                children: [
+                  _buildLineList(context, controller, line1, const Color(0xFFE53935)),
+                  _buildLineList(context, controller, line2, const Color(0xFFFB8C00)),
+                  _buildLineList(context, controller, line3, const Color(0xFF43A047)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+    isScrollControlled: true,
+  );
+}
+
+Widget _buildLineList(
+  BuildContext context,
+  MetroController controller,
+  List<String> stations,
+  Color lineColor,
+) {
+  return ListView.separated(
+    padding: const EdgeInsets.symmetric(vertical: 8),
+    itemCount: stations.length,
+    separatorBuilder: (context, index) => const Divider(height: 1, indent: 40),
+    itemBuilder: (context, index) {
+      final station = stations[index];
+      return ListTile(
+        leading: Container(
+          width: 24,
+          height: 24,
+          decoration: BoxDecoration(
+            color: lineColor,
+            shape: BoxShape.circle,
+          ),
+          alignment: Alignment.center,
+          child: Text(
+            '${index + 1}',
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 10,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+        title: Text(
+          station,
+          style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+        ),
+        trailing: Wrap(
+          spacing: 4,
+          children: [
+            IconButton(
+              icon: const Icon(Icons.trip_origin, size: 18, color: Colors.black54),
+              tooltip: 'Set Start',
+              onPressed: () {
+                controller.setStartStation(station);
+                Get.back();
+              },
+            ),
+            IconButton(
+              icon: const Icon(Icons.location_on, size: 18, color: Colors.red),
+              tooltip: 'Set End',
+              onPressed: () {
+                controller.setEndStation(station);
+                Get.back();
+              },
+            ),
+          ],
+        ),
+      );
+    },
+  );
+}
