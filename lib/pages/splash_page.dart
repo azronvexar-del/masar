@@ -272,46 +272,122 @@ class _CairoNightPainter extends CustomPainter {
       );
     }
 
-    // Metro track and train with lit windows and headlight.
-    final trackY = base + 34;
-    canvas.drawRect(Rect.fromLTWH(0, trackY, 540, 5),
-        Paint()..color = const Color(0xFF0A1E46));
-    for (var sx = 6.0; sx < 540; sx += 26) {
-      canvas.drawRect(Rect.fromLTWH(sx, trackY + 5, 12, 5),
-          Paint()..color = const Color(0xFF0A1E46));
+    // Metro track and train: clear side profile with cab windshield,
+    // doors, lit windows, bogies and rails.
+    final trackY = base + 40;
+    canvas.drawRect(Rect.fromLTWH(0, trackY, 540, 4),
+        Paint()..color = const Color(0xFF788CAF));
+    canvas.drawRect(Rect.fromLTWH(0, trackY + 12, 540, 3),
+        Paint()..color = const Color(0xFF465A7D));
+    for (var sx = 4.0; sx < 540; sx += 30) {
+      canvas.drawRect(Rect.fromLTWH(sx, trackY + 4, 16, 8),
+          Paint()..color = const Color(0xFF102248));
     }
-    const trainX = 84.0;
-    const trainW = 356.0;
-    const trainH = 56.0;
-    final ty = trackY - trainH;
+    const trainX = 58.0;
+    const trainW = 402.0;
+    const trainH = 74.0;
+    final ty = trackY - trainH - 10;
+    const body = Color(0xFF102A5C);
     canvas.drawRRect(
-      RRect.fromRectAndRadius(
-          Rect.fromLTWH(trainX, ty, trainW, trainH), const Radius.circular(12)),
-      Paint()..color = const Color(0xFF081C44),
+      RRect.fromRectAndRadius(Rect.fromLTWH(trainX, ty, trainW - 34, trainH),
+          const Radius.circular(14)),
+      Paint()..color = body,
     );
+    final nose = Path()
+      ..moveTo(trainX + trainW - 52, ty)
+      ..lineTo(trainX + trainW - 6, ty + 30)
+      ..lineTo(trainX + trainW - 2, ty + trainH)
+      ..lineTo(trainX + trainW - 52, ty + trainH)
+      ..close();
+    canvas.drawPath(nose, Paint()..color = body);
+    // Roof and AC units.
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-          Rect.fromLTWH(trainX, ty + trainH - 12, trainW, 12),
+          Rect.fromLTWH(trainX + 8, ty - 8, trainW - 78, 12),
           const Radius.circular(6)),
-      Paint()..color = _red,
+      Paint()..color = const Color(0xFF0A1E46),
     );
-    for (var i = 0; i < 9; i++) {
+    for (final ax in [trainX + 60, trainX + 180, trainX + 290]) {
       canvas.drawRRect(
         RRect.fromRectAndRadius(
-            Rect.fromLTWH(trainX + 18 + i * 37, ty + 12, 24, 20),
-            const Radius.circular(4)),
-        Paint()..color = const Color(0xFFFFE0A0).withValues(alpha: 0.95),
+            Rect.fromLTWH(ax, ty - 15, 54, 11), const Radius.circular(5)),
+        Paint()..color = const Color(0xFF183670),
       );
     }
+    // Red stripe.
+    canvas.drawRect(
+        Rect.fromLTWH(trainX, ty + trainH - 22, trainW - 8, 10),
+        Paint()..color = _red);
+    // Cab windshield.
+    final windshield = Path()
+      ..moveTo(trainX + trainW - 46, ty + 10)
+      ..lineTo(trainX + trainW - 14, ty + 32)
+      ..lineTo(trainX + trainW - 12, ty + 44)
+      ..lineTo(trainX + trainW - 46, ty + 44)
+      ..close();
+    canvas.drawPath(windshield, Paint()..color = const Color(0xFFBEE1FF));
+    // Side windows and double doors.
+    var wx = trainX + 18;
+    for (var i = 0; i < 7; i++) {
+      if (i == 1 || i == 4) {
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(Rect.fromLTWH(wx, ty + 12, 34, trainH - 26),
+              const Radius.circular(5)),
+          Paint()
+            ..color = const Color(0xFF78A5E1)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 3,
+        );
+        canvas.drawLine(Offset(wx + 17, ty + 12),
+            Offset(wx + 17, ty + trainH - 14),
+            Paint()
+              ..color = const Color(0xFF78A5E1)
+              ..strokeWidth = 3);
+        for (final dx in [4.0, 20.0]) {
+          canvas.drawRRect(
+            RRect.fromRectAndRadius(Rect.fromLTWH(wx + dx, ty + 17, 10, 21),
+                const Radius.circular(3)),
+            Paint()..color = const Color(0xFFFFE0A0),
+          );
+        }
+        wx += 48;
+      } else {
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+              Rect.fromLTWH(wx, ty + 14, 30, 26), const Radius.circular(5)),
+          Paint()..color = const Color(0xFFFFE0A0),
+        );
+        wx += 44;
+      }
+    }
+    // Headlight beam and lights.
     final beam = Path()
-      ..moveTo(trainX + trainW, ty + 34)
-      ..lineTo(540, ty + 8)
-      ..lineTo(540, trackY + 16)
+      ..moveTo(trainX + trainW - 8, ty + trainH - 28)
+      ..lineTo(540, ty + 18)
+      ..lineTo(540, trackY + 18)
       ..close();
     canvas.drawPath(
         beam, Paint()..color = const Color(0xFFFFECB4).withValues(alpha: 0.16));
-    canvas.drawCircle(Offset(trainX + trainW - 10, ty + 34), 6,
-        Paint()..color = const Color(0xFFFFF0BE));
+    canvas.drawCircle(Offset(trainX + trainW - 12, ty + trainH - 28), 6,
+        Paint()..color = const Color(0xFFFFF4C8));
+    canvas.drawCircle(Offset(trainX + trainW - 15, ty + trainH - 11), 5,
+        Paint()..color = _red);
+    // Bogies and wheels.
+    for (final bx in [trainX + 34, trainX + 190, trainX + trainW - 78]) {
+      canvas.drawRect(Rect.fromLTWH(bx, trackY - 14, 52, 10),
+          Paint()..color = const Color(0xFF061028));
+      for (final cx in [bx + 12, bx + 40]) {
+        canvas.drawCircle(Offset(cx, trackY - 4), 8,
+            Paint()..color = const Color(0xFF1E2430));
+        canvas.drawCircle(
+            Offset(cx, trackY - 4),
+            8,
+            Paint()
+              ..color = const Color(0xFF96A5BE)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 2);
+      }
+    }
 
     canvas.restore();
   }
