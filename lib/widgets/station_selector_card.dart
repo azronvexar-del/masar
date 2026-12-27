@@ -13,12 +13,17 @@ class StationSelectorCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = Get.find<SettingsController>();
-    final entries = allStations
+    // Each DropdownMenu needs its OWN entry list: sharing one list
+    // reuses the same entry widgets (and their ink GlobalKeys) in both
+    // menus, which throws "GlobalKey used multiple times".
+    List<DropdownMenuEntry<String>> makeEntries() => allStations
         .map((station) => DropdownMenuEntry<String>(
               value: station,
               label: settings.stationName(station),
             ))
         .toList();
+    final startEntries = makeEntries();
+    final endEntries = makeEntries();
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       padding: const EdgeInsets.all(20),
@@ -90,7 +95,7 @@ class StationSelectorCard extends StatelessWidget {
                             borderSide: const BorderSide(color: Colors.red, width: 2),
                           ),
                         ),
-                        dropdownMenuEntries: entries,
+                        dropdownMenuEntries: startEntries,
                         onSelected: (val) {
                           if (val != null) {
                             ctrl.setStartStation(val);
@@ -210,7 +215,7 @@ class StationSelectorCard extends StatelessWidget {
                             borderSide: const BorderSide(color: Colors.black, width: 2),
                           ),
                         ),
-                        dropdownMenuEntries: entries,
+                        dropdownMenuEntries: endEntries,
                         onSelected: (val) {
                           if (val != null) {
                             ctrl.setEndStation(val);
