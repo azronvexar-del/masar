@@ -19,7 +19,7 @@ class MetroApp extends StatelessWidget {
     final settings = Get.find<SettingsController>();
     return Obx(
       () => GetMaterialApp(
-        title: 'مسار | MASAR',
+        title: 'MASAR',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.lightTheme,
         darkTheme: AppTheme.darkTheme,
