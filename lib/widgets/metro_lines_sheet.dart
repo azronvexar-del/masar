@@ -12,7 +12,7 @@ void showMetroLinesSheet(BuildContext context, MetroController controller) {
       child: Container(
         height: MediaQuery.of(context).size.height * 0.75,
         padding: const EdgeInsets.all(20),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
         ),
@@ -139,7 +139,7 @@ Widget _stationTile(
           child: Text(
             '$number',
             style: const TextStyle(
-              color: Theme.of(context).cardColor,
+              color: Colors.white,
               fontSize: 10,
               fontWeight: FontWeight.bold,
             ),

@@ -31,7 +31,7 @@ class InstructionsPage extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
           children: [
             _sectionTitle(Icons.info_outline_rounded, 'تعليمات الركوب'),
-            _card(const [
+            _card(context, const [
               'اشتري تذكرة مناسبة لعدد محطات رحلتك قبل ما تدخل، واحتفظ بيها لحد ما تخرج من محطة الوصول.',
               'أقصى مدة للبقاء داخل المحطة بعد عبور البوابات ساعتين.',
               'التذكرة الواحدة لرحلة واحدة بس، ما ينفعش تستخدمها ذهاب وعودة.',
@@ -45,20 +45,20 @@ class InstructionsPage extends StatelessWidget {
             ]),
             const SizedBox(height: 22),
             _sectionTitle(Icons.gavel_rounded, 'غرامات المترو'),
-            _fineGroup('غرامة 50 جنيه', Colors.orange.shade700, const [
+            _fineGroup(context, 'غرامة 50 جنيه', Colors.orange.shade700, const [
               'تجاوز عدد المحطات المحددة بالتذكرة',
               'استخدام نفس التذكرة في الذهاب والعودة',
               'الانتظار داخل المحطات أكثر من ساعتين',
               'تجاوز المنطقة المحددة للاشتراك',
               'تناول الأغذية داخل المرفق',
             ]),
-            _fineGroup('غرامة 100 جنيه', Colors.deepOrange.shade700, const [
+            _fineGroup(context, 'غرامة 100 جنيه', Colors.deepOrange.shade700, const [
               'السفر بدون تذكرة',
               'عبور بوابات التذاكر الإلكترونية دون تذكرة',
               'استخدام تذكرة مخفضة دون وجه حق',
               'استخدام تذكرة في الخروج دون تسجيل دخول',
             ]),
-            _fineGroup('غرامة 250 جنيه', Colors.red.shade700, const [
+            _fineGroup(context, 'غرامة 250 جنيه', Colors.red.shade700, const [
               'التدخين داخل عربات المترو والمحطات',
               'البيع بالمحطات والقطارات بدون تصريح',
               'التسول بالمحطات والقطارات',
@@ -70,12 +70,12 @@ class InstructionsPage extends StatelessWidget {
               'إلقاء المخلفات داخل المحطات والقطارات',
               'ركوب الرجال عربة السيدات في غير الأوقات المخصصة',
             ]),
-            _fineGroup('غرامات الاشتراكات', Colors.purple.shade700, const [
+            _fineGroup(context, 'غرامات الاشتراكات', Colors.purple.shade700, const [
               'استخدام اشتراك منتهي المدة: 300 جنيه عن كل شهر + 50 جنيه',
               'استخدام اشتراك منتهي الصلاحية فئة المحاربين القدماء: 200 جنيه عن كل شهر + 50 جنيه',
               'استخدام اشتراك كبار السن فوق 70 سنة لغير صاحبه: 1000 جنيه + 50 جنيه، مع سحب الاشتراك وإيقافه',
             ]),
-            _fineGroup('غرامة تأخير القطارات', Colors.black87, const [
+            _fineGroup(context, 'غرامة تأخير القطارات', Colors.black87, const [
               'تأخير القطار نتيجة مخالفة أحد الركاب: 300 جنيه للدقيقة الواحدة',
               'تأخير القطار نتيجة مخالفة أحد الشركات: 600 جنيه للدقيقة الواحدة بالإضافة إلى قيمة الأضرار',
             ]),
@@ -87,7 +87,7 @@ class InstructionsPage extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: Colors.amber.shade200),
               ),
-              child: const Text(
+              child: Text(
                 'المصدر: لائحة غرامات الهيئة القومية للأنفاق والشركة المصرية '
                 'لإدارة وتشغيل المترو على الخطوط الثلاثة، وآخر مراجعة '
                 'للقيم دي في ديسمبر 2026. القيم ممكن تتغير، واللوحات '
@@ -134,7 +134,7 @@ class InstructionsPage extends StatelessWidget {
     );
   }
 
-  Widget _card(List<String> items) {
+  Widget _card(BuildContext context, List<String> items) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
@@ -170,7 +170,7 @@ class InstructionsPage extends StatelessWidget {
     );
   }
 
-  Widget _fineGroup(String title, Color color, List<String> items) {
+  Widget _fineGroup(BuildContext context, String title, Color color, List<String> items) {
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(16),

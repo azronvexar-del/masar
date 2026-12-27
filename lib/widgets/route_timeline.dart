@@ -69,10 +69,10 @@ class RouteTimelineWidget extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Row(
+                Row(
                   children: [
-                    Icon(Icons.alt_route_rounded, color: Colors.red),
-                    SizedBox(width: 8),
+                    const Icon(Icons.alt_route_rounded, color: Colors.red),
+                    const SizedBox(width: 8),
                     Text(
                       settings.t('Route Summary', 'ملخص الرحلة'),
                       style: TextStyle(
