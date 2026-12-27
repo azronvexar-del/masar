@@ -168,46 +168,93 @@ class _CairoNightPainter extends CustomPainter {
 
     final nearPaint = Paint()..color = _near;
 
-    // Mosque with dome and arched lit windows.
-    canvas.drawRect(Rect.fromLTWH(18, base - 95, 132, 95), nearPaint);
+    // Pyramids of Giza behind the skyline.
+    void pyramid(double left, double apexX, double apexY, double right,
+        Color light, Color shade) {
+      final lit = Path()
+        ..moveTo(left, base)
+        ..lineTo(apexX, apexY)
+        ..lineTo(right, base)
+        ..close();
+      canvas.drawPath(lit, Paint()..color = light);
+      final shaded = Path()
+        ..moveTo(apexX, apexY)
+        ..lineTo(right, base)
+        ..lineTo(apexX, base)
+        ..close();
+      canvas.drawPath(shaded, Paint()..color = shade);
+    }
+
+    pyramid(-36, 52, base - 176, 140, const Color(0xFF16488A),
+        const Color(0xFF103870));
+    pyramid(70, 128, base - 118, 186, const Color(0xFF123E78),
+        const Color(0xFF0D3060));
+
+    // Mohamed Ali Mosque: citadel wall, central dome, semi-domes,
+    // corner turrets and the twin Ottoman pencil minarets.
+    final citadel = Path()
+      ..moveTo(96, base)
+      ..lineTo(128, base - 42)
+      ..lineTo(330, base - 42)
+      ..lineTo(356, base)
+      ..close();
+    canvas.drawPath(citadel, nearPaint);
+    canvas.drawRect(Rect.fromLTWH(150, base - 118, 156, 78), nearPaint);
     canvas.drawArc(
-      Rect.fromCircle(center: Offset(84, base - 95), radius: 50),
-      math.pi,
-      math.pi,
+      Rect.fromCircle(center: Offset(228, base - 158), radius: 50),
+      3.14159,
+      3.14159,
       true,
       nearPaint,
     );
-    canvas.drawRect(Rect.fromLTWH(82, base - 190, 4, 32), nearPaint);
-    canvas.drawCircle(
-        const Offset(84, 0) + Offset(0, base - 193), 5, Paint()..color = _window);
-    for (var wx = 34.0; wx < 140; wx += 22) {
+    canvas.drawRect(Rect.fromLTWH(226, base - 232, 4, 32), nearPaint);
+    canvas.drawCircle(Offset(228, base - 236), 6, Paint()..color = _window);
+    for (final cx in [168.0, 288.0]) {
+      canvas.drawArc(
+        Rect.fromCircle(center: Offset(cx, base - 128), radius: 30),
+        3.14159,
+        3.14159,
+        true,
+        nearPaint,
+      );
+      canvas.drawRect(Rect.fromLTWH(cx - 2, base - 172, 4, 20), nearPaint);
+      canvas.drawCircle(Offset(cx, base - 176), 4, Paint()..color = _window);
+    }
+    for (final cx in [150.0, 306.0]) {
+      canvas.drawRect(Rect.fromLTWH(cx - 9, base - 150, 18, 110), nearPaint);
+      canvas.drawArc(
+        Rect.fromCircle(center: Offset(cx, base - 163), radius: 13),
+        3.14159,
+        3.14159,
+        true,
+        nearPaint,
+      );
+    }
+    for (var wx = 166.0; wx < 292; wx += 24) {
       canvas.drawRRect(
         RRect.fromRectAndRadius(
-            Rect.fromLTWH(wx, base - 66, 11, 44), const Radius.circular(5)),
+            Rect.fromLTWH(wx, base - 104, 12, 48), const Radius.circular(6)),
         Paint()..color = _window.withValues(alpha: 0.85),
       );
     }
+    for (final mx in [132.0, 324.0]) {
+      canvas.drawRect(Rect.fromLTWH(mx - 6, base - 252, 12, 212), nearPaint);
+      canvas.drawRect(Rect.fromLTWH(mx - 11, base - 196, 22, 12), nearPaint);
+      canvas.drawRect(Rect.fromLTWH(mx - 11, base - 140, 22, 12), nearPaint);
+      final tip = Path()
+        ..moveTo(mx - 9, base - 252)
+        ..lineTo(mx, base - 308)
+        ..lineTo(mx + 9, base - 252)
+        ..close();
+      canvas.drawPath(tip, nearPaint);
+      canvas.drawCircle(Offset(mx, base - 314), 4, Paint()..color = _window);
+      canvas.drawRect(
+        Rect.fromLTWH(mx - 2, base - 232, 4, 24),
+        Paint()..color = _window.withValues(alpha: 0.9),
+      );
+    }
 
-    // Minaret.
-    const mx = 168.0;
-    canvas.drawRect(Rect.fromLTWH(mx - 7, base - 235, 14, 235), nearPaint);
-    canvas.drawRect(Rect.fromLTWH(mx - 13, base - 205, 26, 13), nearPaint);
-    final minaretTip = Path()
-      ..moveTo(mx - 11, base - 235)
-      ..lineTo(mx, base - 282)
-      ..lineTo(mx + 11, base - 235)
-      ..close();
-    canvas.drawPath(minaretTip, nearPaint);
-    canvas.drawCircle(Offset(mx, base - 288), 4, Paint()..color = _window);
-    canvas.drawRect(
-      Rect.fromLTWH(mx - 3, base - 180, 6, 30),
-      Paint()..color = _window.withValues(alpha: 0.9),
-    );
-
-    // Mid buildings.
-    building(196, 52, 150, _near);
-    building(252, 40, 108, _near);
-    building(296, 58, 178, _near);
+    building(352, 34, 96, _near);
 
     // Cairo Tower with lattice, lit deck and lotus crown.
     const tx = 408.0;
