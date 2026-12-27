@@ -18,7 +18,7 @@ class Home extends StatelessWidget {
       backgroundColor: const Color(0xFFF8F9FA),
       appBar: AppBar(
         toolbarHeight: 70,
-        backgroundColor: Colors.black,
+        backgroundColor: const Color(0xFF072054),
         elevation: 0,
         title: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -27,15 +27,15 @@ class Home extends StatelessWidget {
               children: [
                 const CircleAvatar(
                   radius: 20,
-                  backgroundImage: AssetImage('images/logo_metro.png'),
+                  backgroundImage: AssetImage('images/masar_icon.png'),
                 ),
                 const SizedBox(width: 12),
                 RichText(
                   text: const TextSpan(
                     style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                     children: [
-                      TextSpan(text: 'Cairo ', style: TextStyle(color: Colors.white)),
-                      TextSpan(text: 'Metro', style: TextStyle(color: Color(0xFFE53935))),
+                      TextSpan(text: 'مسار ', style: TextStyle(color: Colors.white)),
+                      TextSpan(text: 'MASAR', style: TextStyle(color: Color(0xFFE53935), fontSize: 19, letterSpacing: 1.5)),
                     ],
                   ),
                 ),
@@ -74,7 +74,7 @@ class Home extends StatelessWidget {
                 width: double.infinity,
                 child: ElevatedButton.icon(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.black,
+                    backgroundColor: const Color(0xFF072054),
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(

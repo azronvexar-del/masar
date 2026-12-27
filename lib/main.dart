@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:metro_app/home.dart';
+import 'package:metro_app/pages/splash_page.dart';
 import 'package:metro_app/theme/app_theme.dart';
 import 'package:get/get.dart';
 
@@ -13,10 +13,10 @@ class MetroApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'Cairo Metro Navigator',
+      title: 'مسار | MASAR',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-      home: Home(),
+      home: const SplashPage(),
     );
   }
 }

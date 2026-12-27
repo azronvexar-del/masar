@@ -1,4 +1,8 @@
-# Metro App — Cairo Metro Trip Planner
+<p align="center"><img src="images/masar_icon.png" width="180" alt="Masar logo"></p>
+
+# مسار | MASAR — Cairo Metro Trip Planner
+
+**Your Journey, Your Way.**
 
 Plan a Cairo Metro trip in seconds: pick your start and destination stations, and see the route, where to change lines, the ticket price, and how long the ride takes — before you queue at the gate.
 
@@ -26,8 +30,8 @@ I built the full app end to end: the station data, the route logic, and the inte
 ## Getting started
 
 ```bash
-git clone https://github.com/azronvexar-del/updated_metro_app.git
-cd updated_metro_app
+git clone https://github.com/azronvexar-del/masar.git
+cd masar
 flutter pub get
 flutter run
 ```

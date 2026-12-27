@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 class AppTheme {
   // Brand Colors
   static const Color primaryRed = Color(0xFFD32F2F);
+  static const Color masarNavy = Color(0xFF072054);
+  static const Color masarBlue = Color(0xFF0B3D91);
   // Real Cairo Metro line colours.
   static const Color line1Blue = Color(0xFF1565C0);
   static const Color line2Red = Color(0xFFE53935);
@@ -17,11 +19,11 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
-      primaryColor: primaryRed,
+      primaryColor: masarNavy,
       scaffoldBackgroundColor: lightBackground,
       colorScheme: ColorScheme.fromSeed(
-        seedColor: primaryRed,
-        primary: primaryRed,
+        seedColor: masarNavy,
+        primary: masarNavy,
         surface: lightSurface,
         brightness: Brightness.light,
       ),

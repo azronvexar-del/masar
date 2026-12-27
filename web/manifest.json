@@ -1,11 +1,11 @@
 {
-    "name": "metro_app",
-    "short_name": "metro_app",
+    "name": "مسار | MASAR",
+    "short_name": "MASAR",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#hexcode",
-    "theme_color": "#hexcode",
-    "description": "A new Flutter project.",
+    "background_color": "#072054",
+    "theme_color": "#072054",
+    "description": "مسار MASAR — Cairo Metro trip planner. Your Journey, Your Way.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
