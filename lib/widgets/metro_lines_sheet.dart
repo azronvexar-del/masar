@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../metro/line.dart';
 import '../controllers/metro_controller.dart';
+import '../controllers/settings_controller.dart';
 
 void showMetroLinesSheet(BuildContext context, MetroController controller) {
+  final settings = Get.find<SettingsController>();
   Get.bottomSheet(
     DefaultTabController(
       length: 3,
@@ -11,7 +13,7 @@ void showMetroLinesSheet(BuildContext context, MetroController controller) {
         height: MediaQuery.of(context).size.height * 0.75,
         padding: const EdgeInsets.all(20),
         decoration: const BoxDecoration(
-          color: Colors.white,
+          color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
         ),
         child: Column(
@@ -25,8 +27,8 @@ void showMetroLinesSheet(BuildContext context, MetroController controller) {
               ),
             ),
             const SizedBox(height: 16),
-            const Text(
-              'Cairo Metro Network Lines 🚇',
+            Text(
+              settings.t('Cairo Metro Network Lines 🚇', 'خطوط مترو القاهرة 🚇'),
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -35,23 +37,23 @@ void showMetroLinesSheet(BuildContext context, MetroController controller) {
             const SizedBox(height: 14),
             Container(
               decoration: BoxDecoration(
-                color: Colors.grey.shade100,
+                color: Theme.of(context).colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: const TabBar(
+              child: TabBar(
                 indicatorSize: TabBarIndicatorSize.tab,
                 dividerColor: Colors.transparent,
-                indicator: BoxDecoration(
+                indicator: const BoxDecoration(
                   color: Colors.black,
                   borderRadius: BorderRadius.all(Radius.circular(12)),
                 ),
                 labelColor: Colors.white,
-                unselectedLabelColor: Colors.black87,
-                labelStyle: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                unselectedLabelColor: Theme.of(context).colorScheme.onSurface,
+                labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
                 tabs: [
-                  Tab(text: 'Line 1 (Blue)'),
-                  Tab(text: 'Line 2 (Red)'),
-                  Tab(text: 'Line 3 (Green)'),
+                  Tab(text: settings.t('Line 1 (Blue)', 'الخط الأول (أزرق)')),
+                  Tab(text: settings.t('Line 2 (Red)', 'الخط الثاني (أحمر)')),
+                  Tab(text: settings.t('Line 3 (Green)', 'الخط الثالث (أخضر)')),
                 ],
               ),
             ),
@@ -99,10 +101,10 @@ Widget _buildLine3List(BuildContext context, MetroController controller) {
         _stationTile(controller, line3[i], i + 1, green),
         if (i != line3.length - 1) const Divider(height: 1, indent: 40),
       ],
-      const Padding(
-        padding: EdgeInsets.fromLTRB(16, 20, 16, 8),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
         child: Text(
-          'Cairo University branch (splits at Kit Kat)',
+          Get.find<SettingsController>().t('Cairo University branch (splits at Kit Kat)', 'فرع جامعة القاهرة (بيتفرع من الكيت كات)'),
           style: TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 14,
@@ -137,14 +139,14 @@ Widget _stationTile(
           child: Text(
             '$number',
             style: const TextStyle(
-              color: Colors.white,
+              color: Theme.of(context).cardColor,
               fontSize: 10,
               fontWeight: FontWeight.bold,
             ),
           ),
         ),
         title: Text(
-          station,
+          Get.find<SettingsController>().stationName(station),
           style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
         ),
         trailing: Wrap(

@@ -16,7 +16,7 @@ class InstructionsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
+
       appBar: AppBar(
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
@@ -92,7 +92,7 @@ class InstructionsPage extends StatelessWidget {
                 'لإدارة وتشغيل المترو على الخطوط الثلاثة، وآخر مراجعة '
                 'للقيم دي في ديسمبر 2026. القيم ممكن تتغير، واللوحات '
                 'الإرشادية داخل المحطات هي المرجع النهائي.',
-                style: TextStyle(fontSize: 13, height: 1.6, color: Colors.black87),
+                style: TextStyle(fontSize: 13, height: 1.6, color: Theme.of(context).colorScheme.onSurface),
               ),
             ),
             const SizedBox(height: 14),
@@ -138,9 +138,9 @@ class InstructionsPage extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.grey.shade200),
+        border: Border.all(color: Theme.of(context).dividerColor),
       ),
       child: Column(
         children: [
@@ -163,7 +163,7 @@ class InstructionsPage extends StatelessWidget {
               ),
             ),
             if (i != items.length - 1)
-              Divider(height: 1, color: Colors.grey.shade100),
+              Divider(height: 1, color: Theme.of(context).dividerColor),
           ],
         ],
       ),
@@ -175,9 +175,9 @@ class InstructionsPage extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.grey.shade200),
+        border: Border.all(color: Theme.of(context).dividerColor),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

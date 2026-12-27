@@ -59,4 +59,33 @@ class AppTheme {
       ),
     );
   }
+
+  static ThemeData get darkTheme {
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.dark,
+      primaryColor: masarBlue,
+      scaffoldBackgroundColor: const Color(0xFF0D1526),
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: masarBlue,
+        primary: const Color(0xFF7FB2F0),
+        surface: const Color(0xFF16213C),
+        brightness: Brightness.dark,
+      ),
+      fontFamily: 'Roboto',
+      appBarTheme: const AppBarTheme(
+        backgroundColor: masarNavy,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        centerTitle: false,
+      ),
+      cardTheme: CardThemeData(
+        color: const Color(0xFF16213C),
+        elevation: 2,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+        ),
+      ),
+    );
+  }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../controllers/metro_controller.dart';
 import '../location.dart';
+import '../controllers/settings_controller.dart';
 
 class RouteTimelineWidget extends StatelessWidget {
   final MetroController controller;
@@ -10,22 +11,23 @@ class RouteTimelineWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final settings = Get.find<SettingsController>();
     return Obx(() {
       if (!controller.hasCalculated.value || controller.route.isEmpty) {
         return Container(
           margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
           padding: const EdgeInsets.all(30),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: Colors.grey.shade200),
+            border: Border.all(color: Theme.of(context).dividerColor),
           ),
           child: Column(
             children: [
               Icon(Icons.directions_subway_outlined, size: 56, color: Colors.grey.shade300),
               const SizedBox(height: 12),
-              const Text(
-                'Select Start & End Stations',
+              Text(
+                settings.t('Select Start & End Stations', 'اختر محطة البداية والوصول'),
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
@@ -34,7 +36,7 @@ class RouteTimelineWidget extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                'Route timeline & price breakdown will appear here',
+                settings.t('Route timeline & price breakdown will appear here', 'الطريق والسعر هيظهروا هنا'),
                 style: TextStyle(fontSize: 13, color: Colors.grey.shade500),
                 textAlign: TextAlign.center,
               ),
@@ -49,7 +51,7 @@ class RouteTimelineWidget extends StatelessWidget {
         margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
@@ -58,7 +60,7 @@ class RouteTimelineWidget extends StatelessWidget {
               offset: const Offset(0, 5),
             ),
           ],
-          border: Border.all(color: Colors.grey.shade200),
+          border: Border.all(color: Theme.of(context).dividerColor),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -72,7 +74,7 @@ class RouteTimelineWidget extends StatelessWidget {
                     Icon(Icons.alt_route_rounded, color: Colors.red),
                     SizedBox(width: 8),
                     Text(
-                      'Route Summary',
+                      settings.t('Route Summary', 'ملخص الرحلة'),
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -87,7 +89,7 @@ class RouteTimelineWidget extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                    '${controller.numberOfStops.value} Stops',
+                    '${controller.numberOfStops.value} ${settings.t('Stops', 'وقفة')}',
                     style: const TextStyle(
                       color: Colors.red,
                       fontWeight: FontWeight.bold,
@@ -107,33 +109,33 @@ class RouteTimelineWidget extends StatelessWidget {
                   icon: Icons.timer_outlined,
                   color: Colors.blue,
                   value: '~${controller.time.value} min',
-                  label: 'Duration',
+                  label: settings.t('Duration', 'المدة'),
                 ),
                 const SizedBox(width: 8),
                 _buildMetricCard(
                   icon: Icons.confirmation_number_outlined,
                   color: Colors.green,
                   value: '${controller.price.value} EGP',
-                  label: 'Ticket',
+                  label: settings.t('Ticket', 'التذكرة'),
                 ),
                 const SizedBox(width: 8),
                 _buildMetricCard(
                   icon: Icons.alt_route,
                   color: controller.transfersCount > 0 ? Colors.orange : Colors.grey,
                   value: '${controller.transfersCount}',
-                  label: 'Transfers',
+                  label: settings.t('Transfers', 'التبديلات'),
                 ),
               ],
             ),
 
             const Divider(height: 30, thickness: 1),
 
-            const Text(
-              'Station Steps:',
+            Text(
+              settings.t('Station Steps:', 'محطات الطريق:'),
               style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.bold,
-                color: Colors.black87,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
 
@@ -175,7 +177,7 @@ class RouteTimelineWidget extends StatelessWidget {
                                     : (isFirst || isLast ? Colors.black : step.lineColor),
                                 shape: BoxShape.circle,
                                 border: step.isTransfer
-                                    ? Border.all(color: Colors.white, width: 3)
+                                    ? Border.all(color: Theme.of(context).cardColor, width: 3)
                                     : null,
                                 boxShadow: isFirst || isLast || step.isTransfer
                                     ? [
@@ -229,32 +231,32 @@ class RouteTimelineWidget extends StatelessWidget {
                                       children: [
                                         Flexible(
                                           child: Text(
-                                            step.name,
+                                            settings.stationName(step.name),
                                             style: TextStyle(
                                               fontSize: (isFirst || isLast) ? 15 : 14,
                                               fontWeight: (isFirst || isLast || step.isTransfer)
                                                   ? FontWeight.bold
                                                   : FontWeight.w500,
-                                              color: isFirst || isLast
-                                                  ? Colors.black
-                                                  : Colors.black87,
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .onSurface,
                                             ),
                                           ),
                                         ),
                                         if (isFirst) ...[
                                           const SizedBox(width: 6),
-                                          _buildBadge('START', Colors.black),
+                                          _buildBadge(settings.t('START', 'البداية'), Colors.black),
                                         ],
                                         if (isLast) ...[
                                           const SizedBox(width: 6),
-                                          _buildBadge('END', Colors.red),
+                                          _buildBadge(settings.t('END', 'الوصول'), Colors.red),
                                         ],
                                       ],
                                     ),
                                     if (step.isTransfer && step.transferNotice != null) ...[
                                       const SizedBox(height: 4),
                                       Text(
-                                        '🔄 ${step.transferNotice}',
+                                        '🔄 ${_notice(settings, step.transferNotice!)}',
                                         style: TextStyle(
                                           fontSize: 12,
                                           fontWeight: FontWeight.bold,
@@ -265,7 +267,7 @@ class RouteTimelineWidget extends StatelessWidget {
                                     if (step.direction != null) ...[
                                       const SizedBox(height: 4),
                                       Text(
-                                        '🚇 Board ${step.direction}',
+                                        '🚇 ${_direction(settings, step.direction!)}',
                                         style: TextStyle(
                                           fontSize: 12,
                                           fontWeight: FontWeight.bold,
@@ -352,4 +354,26 @@ class RouteTimelineWidget extends StatelessWidget {
       ),
     );
   }
+}
+
+String _notice(SettingsController settings, String notice) {
+  if (!settings.arabic.value) return notice;
+  // "Transfer to Line 3 at Nasser" / "Change trains at Kit Kat for the branch"
+  final transfer = RegExp(r'Transfer to (Line \d) at (.+)').firstMatch(notice);
+  if (transfer != null) {
+    return 'بدّل إلى ${settings.lineName(transfer.group(1)!)} في ${settings.stationName(transfer.group(2)!)}';
+  }
+  final change = RegExp(r'Change trains at (.+) for the branch').firstMatch(notice);
+  if (change != null) {
+    return 'غيّر القطار في ${settings.stationName(change.group(1)!)} لفرع جامعة القاهرة';
+  }
+  return notice;
+}
+
+String _direction(SettingsController settings, String direction) {
+  // "Line 1 towards New El-Marg"
+  final match = RegExp(r'(Line \d) towards (.+)').firstMatch(direction);
+  if (match == null) return 'Board $direction';
+  if (!settings.arabic.value) return 'Board $direction';
+  return 'اركب ${settings.lineName(match.group(1)!)} اتجاه ${settings.stationName(match.group(2)!)}';
 }

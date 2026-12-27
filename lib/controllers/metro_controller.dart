@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../metro/line.dart';
 import '../metro/route_finder.dart';
+import '../metro/station_names_ar.dart';
+import 'settings_controller.dart';
 
 export '../metro/route_finder.dart' show StationStep;
 
@@ -48,8 +50,15 @@ class MetroController extends GetxController {
         .toList();
   }
 
+  String _displayName(String station) {
+    if (Get.isRegistered<SettingsController>()) {
+      return Get.find<SettingsController>().stationName(station);
+    }
+    return station;
+  }
+
   void setStartStation(String station) {
-    startController.text = station;
+    startController.text = _displayName(station);
     update();
     if (startController.text.isNotEmpty && endController.text.isNotEmpty) {
       calculateRoute();
@@ -57,7 +66,7 @@ class MetroController extends GetxController {
   }
 
   void setEndStation(String station) {
-    endController.text = station;
+    endController.text = _displayName(station);
     update();
     if (startController.text.isNotEmpty && endController.text.isNotEmpty) {
       calculateRoute();
@@ -91,6 +100,7 @@ class MetroController extends GetxController {
     final cleaned = text.trim().toLowerCase();
     for (final station in allStations) {
       if (station.toLowerCase() == cleaned) return station;
+      if (stationNamesAr[station] == text.trim()) return station;
     }
     return null;
   }
@@ -130,8 +140,8 @@ class MetroController extends GetxController {
       );
       return;
     }
-    startController.text = start;
-    endController.text = end;
+    startController.text = _displayName(start);
+    endController.text = _displayName(end);
 
     if (start == end) {
       _showNotice(

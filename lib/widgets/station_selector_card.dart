@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../controllers/metro_controller.dart';
 import '../location.dart';
+import '../controllers/settings_controller.dart';
+import '../metro/line.dart';
 
 class StationSelectorCard extends StatelessWidget {
   final MetroController controller;
@@ -10,11 +12,18 @@ class StationSelectorCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final settings = Get.find<SettingsController>();
+    final entries = allStations
+        .map((station) => DropdownMenuEntry<String>(
+              value: station,
+              label: settings.stationName(station),
+            ))
+        .toList();
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
@@ -23,7 +32,7 @@ class StationSelectorCard extends StatelessWidget {
             offset: const Offset(0, 8),
           ),
         ],
-        border: Border.all(color: Colors.grey.shade200),
+        border: Border.all(color: Theme.of(context).dividerColor),
       ),
       child: Column(
         children: [
@@ -43,8 +52,8 @@ class StationSelectorCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'STARTING STATION',
+                    Text(
+                      settings.t('STARTING STATION', 'محطة البداية'),
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
@@ -61,7 +70,7 @@ class StationSelectorCard extends StatelessWidget {
                         menuHeight: 220,
                         enableFilter: true,
                         enableSearch: true,
-                        hintText: 'Select Start Station',
+                        hintText: settings.t('Select Start Station', 'اختر محطة البداية'),
                         inputDecorationTheme: InputDecorationTheme(
                           isDense: true,
                           contentPadding: const EdgeInsets.symmetric(
@@ -81,7 +90,7 @@ class StationSelectorCard extends StatelessWidget {
                             borderSide: const BorderSide(color: Colors.red, width: 2),
                           ),
                         ),
-                        dropdownMenuEntries: ctrl.dropdownEntries,
+                        dropdownMenuEntries: entries,
                         onSelected: (val) {
                           if (val != null) {
                             ctrl.setStartStation(val);
@@ -120,7 +129,7 @@ class StationSelectorCard extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: Colors.black,
+                      color: const Color(0xFF072054),
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
@@ -163,8 +172,8 @@ class StationSelectorCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'DESTINATION STATION',
+                    Text(
+                      settings.t('DESTINATION STATION', 'محطة الوصول'),
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
@@ -181,7 +190,7 @@ class StationSelectorCard extends StatelessWidget {
                         menuHeight: 220,
                         enableFilter: true,
                         enableSearch: true,
-                        hintText: 'Select End Station',
+                        hintText: settings.t('Select End Station', 'اختر محطة الوصول'),
                         inputDecorationTheme: InputDecorationTheme(
                           isDense: true,
                           contentPadding: const EdgeInsets.symmetric(
@@ -201,7 +210,7 @@ class StationSelectorCard extends StatelessWidget {
                             borderSide: const BorderSide(color: Colors.black, width: 2),
                           ),
                         ),
-                        dropdownMenuEntries: ctrl.dropdownEntries,
+                        dropdownMenuEntries: entries,
                         onSelected: (val) {
                           if (val != null) {
                             ctrl.setEndStation(val);
@@ -231,7 +240,7 @@ class StationSelectorCard extends StatelessWidget {
               TextButton.icon(
                 onPressed: () => controller.clearSelections(),
                 icon: const Icon(Icons.refresh_rounded, size: 18, color: Colors.grey),
-                label: const Text('Clear', style: TextStyle(color: Colors.grey)),
+                label: Text(settings.t('Clear', 'مسح'), style: const TextStyle(color: Colors.grey)),
               ),
               const Spacer(),
               ElevatedButton.icon(
@@ -245,7 +254,7 @@ class StationSelectorCard extends StatelessWidget {
                 ),
                 onPressed: () => findNearestStation(context, controller),
                 icon: const Icon(Icons.my_location, size: 18),
-                label: const Text('GPS Nearest', style: TextStyle(fontSize: 13)),
+                label: Text(settings.t('GPS Nearest', 'أقرب محطة'), style: const TextStyle(fontSize: 13)),
               ),
             ],
           ),

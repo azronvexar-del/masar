@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'controllers/metro_controller.dart';
+import 'controllers/settings_controller.dart';
 import 'location.dart';
 import 'widgets/station_selector_card.dart';
 import 'widgets/route_timeline.dart';
@@ -14,8 +15,8 @@ class Home extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
+    final settings = Get.find<SettingsController>();
+    return Obx(() => Scaffold(
       appBar: AppBar(
         toolbarHeight: 70,
         backgroundColor: const Color(0xFF072054),
@@ -43,6 +44,27 @@ class Home extends StatelessWidget {
             ),
             Row(
               children: [
+                TextButton(
+                  onPressed: settings.toggleLanguage,
+                  child: Text(
+                    settings.arabic.value ? 'EN' : 'عربي',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 15,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  onPressed: settings.toggleDarkMode,
+                  icon: Icon(
+                    settings.darkMode.value
+                        ? Icons.light_mode_rounded
+                        : Icons.dark_mode_rounded,
+                    color: Colors.white,
+                  ),
+                  tooltip: settings.t('Dark / Light', 'دارك / لايت'),
+                ),
                 IconButton(
                   onPressed: () => Get.to(() => const InstructionsPage()),
                   icon: const Icon(Icons.gavel_rounded, color: Colors.white),
@@ -51,7 +73,7 @@ class Home extends StatelessWidget {
                 IconButton(
                   onPressed: () => showMetroLinesSheet(context, controller),
                   icon: const Icon(Icons.map_rounded, color: Colors.white),
-                  tooltip: 'Explore Lines',
+                  tooltip: settings.t('Explore Lines', 'استكشف الخطوط'),
                 ),
               ],
             ),
@@ -84,8 +106,8 @@ class Home extends StatelessWidget {
                   ),
                   onPressed: () => controller.calculateRoute(),
                   icon: const Icon(Icons.directions_subway_rounded, color: Colors.white, size: 22),
-                  label: const Text(
-                    'Find Route & Fares',
+                  label: Text(
+                    settings.t('Find Route & Fares', 'ابحث عن الطريق والسعر'),
                     style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
@@ -106,7 +128,7 @@ class Home extends StatelessWidget {
       bottomNavigationBar: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: Theme.of(context).cardColor,
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.08),
@@ -128,8 +150,8 @@ class Home extends StatelessWidget {
             ),
             onPressed: () => findNearestStation(context, controller),
             icon: const Icon(Icons.my_location_rounded, color: Colors.white, size: 22),
-            label: const Text(
-              'Find Nearest Metro Station 📍',
+            label: Text(
+              settings.t('Find Nearest Metro Station 📍', 'أقرب محطة مترو ليك 📍'),
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
@@ -138,6 +160,6 @@ class Home extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 }
