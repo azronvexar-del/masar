@@ -19,6 +19,7 @@ class Home extends StatelessWidget {
     return Obx(() => Scaffold(
       appBar: AppBar(
         toolbarHeight: 70,
+        titleSpacing: 12,
         backgroundColor: const Color(0xFF072054),
         elevation: 0,
         title: Row(
@@ -27,16 +28,16 @@ class Home extends StatelessWidget {
             Row(
               children: [
                 const CircleAvatar(
-                  radius: 20,
+                  radius: 18,
                   backgroundImage: AssetImage('images/masar_icon.png'),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: 8),
                 RichText(
                   text: const TextSpan(
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                     children: [
                       TextSpan(text: 'مسار ', style: TextStyle(color: Colors.white)),
-                      TextSpan(text: 'MASAR', style: TextStyle(color: Color(0xFFE53935), fontSize: 19, letterSpacing: 1.5)),
+                      TextSpan(text: 'MASAR', style: TextStyle(color: Color(0xFFE53935), fontSize: 17, letterSpacing: 1)),
                     ],
                   ),
                 ),
@@ -45,6 +46,11 @@ class Home extends StatelessWidget {
             Row(
               children: [
                 TextButton(
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    minimumSize: Size.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
                   onPressed: settings.toggleLanguage,
                   child: Text(
                     settings.arabic.value ? 'EN' : 'عربي',
@@ -56,6 +62,9 @@ class Home extends StatelessWidget {
                   ),
                 ),
                 IconButton(
+                  padding: const EdgeInsets.all(6),
+                  constraints: const BoxConstraints(minWidth: 38, minHeight: 38),
+                  visualDensity: VisualDensity.compact,
                   onPressed: settings.toggleDarkMode,
                   icon: Icon(
                     settings.darkMode.value
@@ -66,11 +75,17 @@ class Home extends StatelessWidget {
                   tooltip: settings.t('Dark / Light', 'دارك / لايت'),
                 ),
                 IconButton(
+                  padding: const EdgeInsets.all(6),
+                  constraints: const BoxConstraints(minWidth: 38, minHeight: 38),
+                  visualDensity: VisualDensity.compact,
                   onPressed: () => Get.to(() => const InstructionsPage()),
                   icon: const Icon(Icons.gavel_rounded, color: Colors.white),
                   tooltip: 'التعليمات والغرامات',
                 ),
                 IconButton(
+                  padding: const EdgeInsets.all(6),
+                  constraints: const BoxConstraints(minWidth: 38, minHeight: 38),
+                  visualDensity: VisualDensity.compact,
                   onPressed: () => showMetroLinesSheet(context, controller),
                   icon: const Icon(Icons.map_rounded, color: Colors.white),
                   tooltip: settings.t('Explore Lines', 'استكشف الخطوط'),
