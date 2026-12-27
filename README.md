@@ -2,6 +2,8 @@
 
 # مسار | MASAR — Cairo Metro Trip Planner
 
+![Masar app artwork](images/masar_artwork.png)
+
 **Your Journey, Your Way.**
 
 Plan a Cairo Metro trip in seconds: pick your start and destination stations, and see the route, where to change lines, the ticket price, and how long the ride takes — before you queue at the gate.
