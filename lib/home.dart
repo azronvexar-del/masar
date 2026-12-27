@@ -5,6 +5,7 @@ import 'location.dart';
 import 'widgets/station_selector_card.dart';
 import 'widgets/route_timeline.dart';
 import 'widgets/metro_lines_sheet.dart';
+import 'pages/instructions_page.dart';
 
 class Home extends StatelessWidget {
   Home({super.key});
@@ -40,10 +41,19 @@ class Home extends StatelessWidget {
                 ),
               ],
             ),
-            IconButton(
-              onPressed: () => showMetroLinesSheet(context, controller),
-              icon: const Icon(Icons.map_rounded, color: Colors.white),
-              tooltip: 'Explore Lines',
+            Row(
+              children: [
+                IconButton(
+                  onPressed: () => Get.to(() => const InstructionsPage()),
+                  icon: const Icon(Icons.gavel_rounded, color: Colors.white),
+                  tooltip: 'التعليمات والغرامات',
+                ),
+                IconButton(
+                  onPressed: () => showMetroLinesSheet(context, controller),
+                  icon: const Icon(Icons.map_rounded, color: Colors.white),
+                  tooltip: 'Explore Lines',
+                ),
+              ],
             ),
           ],
         ),

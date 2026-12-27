@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 class AppTheme {
   // Brand Colors
   static const Color primaryRed = Color(0xFFD32F2F);
-  static const Color line1Red = Color(0xFFE53935);
-  static const Color line2Orange = Color(0xFFFB8C00);
+  // Real Cairo Metro line colours.
+  static const Color line1Blue = Color(0xFF1565C0);
+  static const Color line2Red = Color(0xFFE53935);
   static const Color line3Green = Color(0xFF43A047);
 
   static const Color darkBackground = Color(0xFF121212);

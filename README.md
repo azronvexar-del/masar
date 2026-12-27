@@ -6,7 +6,8 @@ Plan a Cairo Metro trip in seconds: pick your start and destination stations, an
 
 - **Trip planning** — choose departure and arrival stations and get the full route.
 - **Ticket price & duration** — know what the trip costs and how long it takes up front.
-- **Arabic station search** — find stations by their Arabic names, the way riders actually know them.
+- **Boarding direction** — every segment tells you which terminus to ride towards, so you never take the wrong platform.
+- **Instructions & fines (التعليمات والغرامات)** — riding rules and the official fines list for the three lines, in Arabic, inside the app.
 - **Line map** — see the network and your interchange points at a glance.
 
 ## My role
@@ -19,13 +20,13 @@ I built the full app end to end: the station data, the route logic, and the inte
 | --- | --- |
 | Framework | Flutter (Android & iOS, one codebase) |
 | Language | Dart |
-| Search | Arabic station-name search |
+| Routing | Graph search (fewest stops, then fewest transfers) over all 3 lines + the Cairo University branch |
 | Data | Cairo Metro station & line data, route calculation in-app |
 
 ## Getting started
 
 ```bash
-git clone https://github.com/ahmedelngar2005-alt/updated_metro_app.git
+git clone https://github.com/azronvexar-del/updated_metro_app.git
 cd updated_metro_app
 flutter pub get
 flutter run

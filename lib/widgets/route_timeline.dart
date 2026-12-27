@@ -87,7 +87,7 @@ class RouteTimelineWidget extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                    '${controller.numberOfStations.value} Stations',
+                    '${controller.numberOfStops.value} Stops',
                     style: const TextStyle(
                       color: Colors.red,
                       fontWeight: FontWeight.bold,
@@ -106,7 +106,7 @@ class RouteTimelineWidget extends StatelessWidget {
                 _buildMetricCard(
                   icon: Icons.timer_outlined,
                   color: Colors.blue,
-                  value: '${controller.time.value} min',
+                  value: '~${controller.time.value} min',
                   label: 'Duration',
                 ),
                 const SizedBox(width: 8),
@@ -259,6 +259,19 @@ class RouteTimelineWidget extends StatelessWidget {
                                           fontSize: 12,
                                           fontWeight: FontWeight.bold,
                                           color: Colors.orange.shade900,
+                                        ),
+                                      ),
+                                    ],
+                                    if (step.direction != null) ...[
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        '🚇 Board ${step.direction}',
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.bold,
+                                          color: step.isTransfer
+                                              ? Colors.orange.shade900
+                                              : step.lineColor,
                                         ),
                                       ),
                                     ],

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../merto/line.dart';
+import '../metro/line.dart';
 import '../controllers/metro_controller.dart';
 
 void showMetroLinesSheet(BuildContext context, MetroController controller) {
@@ -49,8 +49,8 @@ void showMetroLinesSheet(BuildContext context, MetroController controller) {
                 unselectedLabelColor: Colors.black87,
                 labelStyle: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
                 tabs: [
-                  Tab(text: 'Line 1 (Red)'),
-                  Tab(text: 'Line 2 (Orange)'),
+                  Tab(text: 'Line 1 (Blue)'),
+                  Tab(text: 'Line 2 (Red)'),
                   Tab(text: 'Line 3 (Green)'),
                 ],
               ),
@@ -59,9 +59,9 @@ void showMetroLinesSheet(BuildContext context, MetroController controller) {
             Expanded(
               child: TabBarView(
                 children: [
-                  _buildLineList(context, controller, line1, const Color(0xFFE53935)),
-                  _buildLineList(context, controller, line2, const Color(0xFFFB8C00)),
-                  _buildLineList(context, controller, line3, const Color(0xFF43A047)),
+                  _buildLineList(context, controller, line1, const Color(0xFF1565C0)),
+                  _buildLineList(context, controller, line2, const Color(0xFFE53935)),
+                  _buildLine3List(context, controller),
                 ],
               ),
             ),
@@ -83,9 +83,49 @@ Widget _buildLineList(
     padding: const EdgeInsets.symmetric(vertical: 8),
     itemCount: stations.length,
     separatorBuilder: (context, index) => const Divider(height: 1, indent: 40),
-    itemBuilder: (context, index) {
-      final station = stations[index];
-      return ListTile(
+    itemBuilder: (context, index) =>
+        _stationTile(controller, stations[index], index + 1, lineColor),
+  );
+}
+
+/// Line 3 tab: main line plus the Cairo University branch that
+/// splits off at Kit Kat.
+Widget _buildLine3List(BuildContext context, MetroController controller) {
+  const green = Color(0xFF43A047);
+  return ListView(
+    padding: const EdgeInsets.symmetric(vertical: 8),
+    children: [
+      for (var i = 0; i < line3.length; i++) ...[
+        _stationTile(controller, line3[i], i + 1, green),
+        if (i != line3.length - 1) const Divider(height: 1, indent: 40),
+      ],
+      const Padding(
+        padding: EdgeInsets.fromLTRB(16, 20, 16, 8),
+        child: Text(
+          'Cairo University branch (splits at Kit Kat)',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 14,
+            color: green,
+          ),
+        ),
+      ),
+      for (var i = 0; i < line3CairoUniversityBranch.length; i++) ...[
+        _stationTile(controller, line3CairoUniversityBranch[i], i + 1, green),
+        if (i != line3CairoUniversityBranch.length - 1)
+          const Divider(height: 1, indent: 40),
+      ],
+    ],
+  );
+}
+
+Widget _stationTile(
+  MetroController controller,
+  String station,
+  int number,
+  Color lineColor,
+) {
+  return ListTile(
         leading: Container(
           width: 24,
           height: 24,
@@ -95,7 +135,7 @@ Widget _buildLineList(
           ),
           alignment: Alignment.center,
           child: Text(
-            '${index + 1}',
+            '$number',
             style: const TextStyle(
               color: Colors.white,
               fontSize: 10,
@@ -128,7 +168,5 @@ Widget _buildLineList(
             ),
           ],
         ),
-      );
-    },
   );
 }
